@@ -22,10 +22,10 @@ public void agregarUsuario(Usuario usuario){
     usuarios.add(usuario);
 }
 
-public void realizarPrestamo(Libro libro, Usuario usuario,String fecha){
-    
+public Prestamo realizarPrestamo(Libro libro, Usuario usuario,String fecha){
+     Prestamo prestamo = null;
     if(libro.isDisponible()){
-        Prestamo prestamo = new Prestamo(libro, usuario,fecha);
+        prestamo = new Prestamo(libro, usuario,fecha);
         prestamos.add(prestamo);
         System.out.println("----------------------------------------");
         System.out.println("Préstamo realizado con éxito");
@@ -35,6 +35,7 @@ public void realizarPrestamo(Libro libro, Usuario usuario,String fecha){
         System.out.println("El libro " + libro.getTitulo() + " no está disponible");
         System.out.println("----------------------------------------");
     }
+    return prestamo;
     }
 
 public void mostrarLibros(){
@@ -44,6 +45,12 @@ public void mostrarLibros(){
     }
 }
     
+public void realizarDevolucion(Prestamo prestamo, String fecha){
+    Devolucion devolucion = new Devolucion(prestamo, fecha);
+    System.out.println("----------------------------------------");
+    devolucion.mostrarInfo();
+    System.out.println("----------------------------------------");
+}
 }
 
 

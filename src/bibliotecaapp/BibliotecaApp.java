@@ -18,12 +18,21 @@ public class BibliotecaApp {
         biblioteca.agregarUsuario(usuario2);
         
         biblioteca.mostrarLibros();
-        biblioteca.realizarPrestamo(libro2, usuario2, "06-21-26");
+        
+        Prestamo prestamo = biblioteca.realizarPrestamo(libro2, usuario2, "06-21-26");
+     
         biblioteca.mostrarLibros();
         biblioteca.realizarPrestamo(libro2, usuario1, "07-21-26");
         
         usuario2.mostrarLibrosPrestados();
         
+        // Guarda el préstamo en una variable cuando lo creas... 
+// pero ojo: realizarPrestamo() actualmente no te devuelve el objeto Prestamo
+
+        biblioteca.realizarDevolucion(prestamo, "07-01-26");
+        biblioteca.mostrarLibros(); // el libro debería volver a estar disponible
+        biblioteca.realizarPrestamo(libro2, usuario1, "07-21-26"); // ahora SÍ debería funcionar, porque ya se devolvió
+    
     }
     
 }
